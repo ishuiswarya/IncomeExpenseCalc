@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Income Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Income & Expense Tracker</h1>
+    <p class="subtitle">Track your incomes, expenses and see your balance</p>
+  </header>
+
+  <main class="container">
+    <section class="summary">
+      <div class="card income-card">
+        <small>Total Income</small>
+        <div class="amount" id="totalIncome">$0.00</div>
+      </div>
+      <div class="card expenses-card">
+        <small>Total Expenses</small>
+        <div class="amount" id="totalExpenses">$0.00</div>
+      </div>
+      <div class="card balance-card">
+        <small>Balance</small>
+        <div class="amount" id="balance">$0.00</div>
+      </div>
+    </section>
+
+    <section class="form-history">
+      <div class="panel form-panel">
+        <h2 id="formTitle">New Transaction</h2>
+        <form id="transactionForm" autocomplete="off">
+          <label>
+            Description
+            <input type="text" id="description" placeholder="Enter description" required />
+          </label>
+
+          <label>
+            Amount
+            <input type="number" id="amount" placeholder="e.g. 200" step="0.01" required />
+          </label>
+
+          <div class="type-row">
+            <label class="radio">
+              <input type="radio" name="type" value="income" checked /> Income
+            </label>
+            <label class="radio">
+              <input type="radio" name="type" value="expense" /> Expense
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="saveBtn" class="btn primary">Add Transaction</button>
+            <button type="button" id="resetBtn" class="btn ghost">Reset Fields</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel history-panel">
+        <div class="history-header">
+          <h2>History</h2>
+          <div class="filters">
+            <label><input type="radio" name="filter" value="all" checked /> All</label>
+            <label><input type="radio" name="filter" value="income" /> Income</label>
+            <label><input type="radio" name="filter" value="expense" /> Expense</label>
+          </div>
+        </div>
+
+        <ul id="historyList" class="history-list">
+          <!-- transactions will be injected here -->
+        </ul>
+
+        <div class="history-actions">
+          <button id="clearHistory" class="btn danger">Clear History</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Made with ❤️ • Local-only, stores data in your browser</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
